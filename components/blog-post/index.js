@@ -215,47 +215,120 @@ const Body = styled.article`
 `
 
 const Footer = styled.nav`
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid ${({ theme }) => theme.line};
+`
+
+const FooterHeader = styled.div`
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 3.5rem;
+`
 
-  @media (max-width: 640px) {
-    flex-direction: column;
+const FooterHeading = styled.h2`
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.foreground};
+`
+
+const AllPostsLink = styled(Link)`
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.bronze};
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 `
 
+const NavList = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+`
+
 const NavLink = styled(Link)`
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   border: 1px solid ${({ theme }) => theme.line};
   border-radius: ${radius.md};
-  padding: 0.9rem 1.1rem;
+  padding: 1.1rem 1.25rem;
   background-color: ${({ theme }) => theme.surface};
-  transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 
   &:hover {
     border-color: ${({ theme }) => theme.bronze};
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.bronze};
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 `
 
 const NavDirection = styled.span`
-  display: block;
   font-family: var(--font-montserrat), sans-serif;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: ${({ theme }) => theme.textSubtle};
+  color: ${({ theme }) => theme.bronze};
 `
 
 const NavTitle = styled.span`
-  display: block;
-  margin-top: 0.25rem;
   font-family: var(--font-montserrat), sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
   color: ${({ theme }) => theme.chalk};
+  text-wrap: balance;
 `
+
+const NavMeta = styled(Meta)`
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 0.7rem;
+`
+
+const PostMeta = ({ post }) => (
+  <>
+    {post.date && (
+      <>
+        <time dateTime={post.date}>{post.dateLabel}</time>
+        <Dot aria-hidden />
+      </>
+    )}
+    <span>{post.readingTimeMinutes} min read</span>
+  </>
+)
+
+const NavCard = ({ post, direction }) => (
+  <NavLink href={`/blog/${post.slug}`}>
+    <NavDirection>{direction}</NavDirection>
+    <NavTitle>{post.title}</NavTitle>
+    <NavMeta>
+      <PostMeta post={post} />
+    </NavMeta>
+  </NavLink>
+)
 
 export const BlogPost = ({ post, previous, next, children }) => (
   <Page id="main-content">
@@ -263,9 +336,7 @@ export const BlogPost = ({ post, previous, next, children }) => (
       <BackLink href="/blog">&larr; All posts</BackLink>
       <Title>{post.title}</Title>
       <Meta>
-        {post.date && <time dateTime={post.date}>{post.dateLabel}</time>}
-        <Dot aria-hidden />
-        <span>{post.readingTimeMinutes} min read</span>
+        <PostMeta post={post} />
       </Meta>
       {post.tags.length > 0 && (
         <Tags>
@@ -277,19 +348,15 @@ export const BlogPost = ({ post, previous, next, children }) => (
       <Rule />
       <Body>{children}</Body>
       {(previous || next) && (
-        <Footer aria-label="More posts">
-          {next && (
-            <NavLink href={`/blog/${next.slug}`}>
-              <NavDirection>Newer</NavDirection>
-              <NavTitle>{next.title}</NavTitle>
-            </NavLink>
-          )}
-          {previous && (
-            <NavLink href={`/blog/${previous.slug}`}>
-              <NavDirection>Older</NavDirection>
-              <NavTitle>{previous.title}</NavTitle>
-            </NavLink>
-          )}
+        <Footer aria-labelledby="keep-reading">
+          <FooterHeader>
+            <FooterHeading id="keep-reading">Keep reading</FooterHeading>
+            <AllPostsLink href="/blog">All posts &rarr;</AllPostsLink>
+          </FooterHeader>
+          <NavList>
+            {next && <NavCard post={next} direction="← Newer post" />}
+            {previous && <NavCard post={previous} direction="Older post →" />}
+          </NavList>
         </Footer>
       )}
     </Inner>
