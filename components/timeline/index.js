@@ -236,7 +236,7 @@ export const Timeline = forwardRef((props, ref) => {
       bigIcon: WindTurbineIcon,
       bigIconProps: { spin: true },
       desc: [
-        "Building software that supports Canada's transition to a prosperous, net-zero future",
+        "Building software that supports Canada's transition to a geopolitically secure and economically prosperous future",
         "Developing tools that turn transition research and analysis into credible, practical pathways",
         "Collaborating with researchers, analysts, and partners across energy, industry, and policy",
       ],
