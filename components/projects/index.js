@@ -150,6 +150,7 @@ const clientProjects = [
     link: process.env.NEXT_PUBLIC_COFFEE_CONTRACTS_URL,
     imgSrc: "/images/c-c-logo-stacked-black.svg",
     thumbBg: "#FEFAE0",
+    thumbInset: "1.75rem 2.5rem",
     skills: [
       "Next.js",
       "React",
@@ -170,6 +171,7 @@ const clientProjects = [
       "A platform that connects patients, families, and healthcare professionals to make managing care easier and more human.",
     link: process.env.NEXT_PUBLIC_CAREMOBI_URL,
     imgSrc: "/images/caremobi.svg",
+    thumbInset: "1.75rem 2.5rem",
     skills: [
       "Next.js",
       "Django",
@@ -192,7 +194,9 @@ const clientProjects = [
     description:
       "A social recommendation app built on lists of exactly six favorites, shared privately or discovered on a map.",
     link: process.env.NEXT_PUBLIC_SIX_URL,
-    imgSrc: "/images/six.png",
+    imgSrc: "/images/six.svg",
+    thumbBg: "#FF4C4E",
+    thumbInset: "2rem 2.5rem",
     skills: [
       "React Native",
       "Next.js",

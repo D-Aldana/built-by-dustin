@@ -80,6 +80,12 @@ const Thumb = styled.div`
   }
 `
 
+// next/image fill pins itself to the nearest positioned box, so inset art sits in its own frame
+const ThumbFrame = styled.div`
+  position: absolute;
+  inset: ${({ inset }) => inset};
+`
+
 const isVideo = (src) => /\.(mp4|webm)$/i.test(src)
 
 /* The static image renders on the server and stays for reduced-motion users;
@@ -325,6 +331,7 @@ export const ProjectCard = forwardRef(
       animatedSrc = null,
       imgFit = "contain",
       thumbBg = null,
+      thumbInset = 0,
       skills = [],
       stats = [],
     },
@@ -435,7 +442,13 @@ export const ProjectCard = forwardRef(
             aria-hidden={flipped}
           >
             <Thumb fit={imgFit} bg={thumbBg}>
-              <Banner title={title} imgSrc={imgSrc} animatedSrc={animatedSrc} />
+              <ThumbFrame inset={thumbInset}>
+                <Banner
+                  title={title}
+                  imgSrc={imgSrc}
+                  animatedSrc={animatedSrc}
+                />
+              </ThumbFrame>
             </Thumb>
             <Body>
               <Title>{title}</Title>
