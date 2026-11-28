@@ -3,7 +3,7 @@ export const MyStory = {
   content: (
     <>
       <p>
-        Hi, I&apos;m Dustin! I grew up in a small city in British Columbia,
+        Hi, I&apos;m Dustin! I grew up in Prince George, British Columbia,
         Canada, and my journey in tech began when I moved to Vancouver Island to
         play university baseball. It was there that I discovered my passion for
         building things with code. After graduation, I spent two months
