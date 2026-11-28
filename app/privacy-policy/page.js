@@ -100,8 +100,7 @@ export default function PrivacyPolicy() {
       <h2>Contact</h2>
       <p>
         If you have questions about this privacy policy, contact us at{" "}
-        <a href="mailto:dustin.j.aldana@gmail.com">dustin.j.aldana@gmail.com</a>
-        .
+        <a href="mailto:dustin@builtbydustin.dev">dustin@builtbydustin.dev</a>.
       </p>
     </main>
   )
