@@ -381,9 +381,30 @@ export const About = forwardRef((props, ref) => {
             color={theme.bronze}
             size={1}
             items={[
-              "/images/europe.jpg",
-              "/images/potato.jpg",
-              "/images/baseball.jpg",
+              {
+                src: "/images/europe.jpg",
+                alt: "Dustin standing in a busy outdoor market street in Italy",
+              },
+              {
+                src: "/images/potato.jpg",
+                alt: "Dustin holding a potato up in front of a turquoise lake and mountain peaks",
+              },
+              {
+                src: "/images/baseball.jpg",
+                alt: "Dustin throwing a baseball from the infield in a white uniform",
+              },
+              {
+                src: "/images/lake-hike.jpg",
+                alt: "Dustin on a hiking trail above a bright blue alpine lake",
+              },
+              {
+                src: "/images/kickboxing.jpg",
+                alt: "Dustin throwing a high kick at a training partner in a gym",
+              },
+              {
+                src: "/images/beach-shadowboxing.png",
+                alt: "Dustin shadowboxing on a beach at sunset",
+              },
             ]}
             title="dustin.zip"
           />
