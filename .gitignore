@@ -37,7 +37,7 @@ yarn-error.log*
 .vercel
 
 # claude code tooling state
-/.claude
+.claude/
 /.instance
 
 # typescript
