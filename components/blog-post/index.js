@@ -1,6 +1,8 @@
 "use client"
+import { useRef } from "react"
 import Link from "next/link"
 import styled from "@emotion/styled"
+import { motion, useScroll } from "framer-motion"
 import { breakpoints, layout, radius, duskWash } from "@/styles/theme"
 
 const Page = styled.main`
@@ -24,6 +26,19 @@ const Inner = styled.div`
   ${breakpoints.mobile} {
     padding-inline: ${layout.gutterMobile};
   }
+`
+
+/* Tracks the article body only, so it reads full when the post ends rather
+   than after the keep-reading cards. */
+const Progress = styled(motion.div)`
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 3px;
+  background-color: ${({ theme }) => theme.bronze};
+  transform-origin: 0 50%;
 `
 
 const BackLink = styled(Link)`
@@ -330,35 +345,50 @@ const NavCard = ({ post, direction }) => (
   </NavLink>
 )
 
-export const BlogPost = ({ post, previous, next, children }) => (
-  <Page id="main-content">
-    <Inner>
-      <BackLink href="/blog">&larr; All posts</BackLink>
-      <Title>{post.title}</Title>
-      <Meta>
-        <PostMeta post={post} />
-      </Meta>
-      {post.tags.length > 0 && (
-        <Tags>
-          {post.tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-        </Tags>
-      )}
-      <Rule />
-      <Body>{children}</Body>
-      {(previous || next) && (
-        <Footer aria-labelledby="keep-reading">
-          <FooterHeader>
-            <FooterHeading id="keep-reading">Keep reading</FooterHeading>
-            <AllPostsLink href="/blog">All posts &rarr;</AllPostsLink>
-          </FooterHeader>
-          <NavList>
-            {next && <NavCard post={next} direction="← Newer post" />}
-            {previous && <NavCard post={previous} direction="Older post →" />}
-          </NavList>
-        </Footer>
-      )}
-    </Inner>
-  </Page>
-)
+export const BlogPost = ({ post, previous, next, children }) => {
+  const bodyRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: bodyRef,
+    offset: ["start start", "end end"],
+  })
+
+  return (
+    <Page id="main-content">
+      <Progress aria-hidden style={{ scaleX: scrollYProgress }} />
+      <Inner>
+        <BackLink href="/blog">&larr; All posts</BackLink>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Title>{post.title}</Title>
+          <Meta>
+            <PostMeta post={post} />
+          </Meta>
+          {post.tags.length > 0 && (
+            <Tags>
+              {post.tags.map((tag) => (
+                <Tag key={tag}>{tag}</Tag>
+              ))}
+            </Tags>
+          )}
+        </motion.div>
+        <Rule />
+        <Body ref={bodyRef}>{children}</Body>
+        {(previous || next) && (
+          <Footer aria-labelledby="keep-reading">
+            <FooterHeader>
+              <FooterHeading id="keep-reading">Keep reading</FooterHeading>
+              <AllPostsLink href="/blog">All posts &rarr;</AllPostsLink>
+            </FooterHeader>
+            <NavList>
+              {next && <NavCard post={next} direction="← Newer post" />}
+              {previous && <NavCard post={previous} direction="Older post →" />}
+            </NavList>
+          </Footer>
+        )}
+      </Inner>
+    </Page>
+  )
+}
