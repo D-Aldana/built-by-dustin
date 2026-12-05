@@ -175,6 +175,14 @@ const SocialLink = styled(Link)`
   }
 `
 
+/* Steps land 80ms apart on the site's own curve, so the name is up almost at
+   once and the whole intro settles in about half a second. */
+const rise = (step, y = 20) => ({
+  initial: { opacity: 0, y },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay: step * 0.08, duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+})
+
 const ContinueButton = styled.button`
   margin-top: 1rem;
   cursor: pointer;
@@ -194,39 +202,23 @@ export const Hero = ({
   return (
     <Container>
       <HeroContainer>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <motion.div {...rise(0)}>
           <FlippedIconWrapper>
             <HomePlateIcon width={100} height={100} />
           </FlippedIconWrapper>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.5 }}
-        >
+        <motion.div {...rise(1)}>
           <Name>Dustin Aldana</Name>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
+        <motion.div {...rise(2)}>
           <StickerContainer>
             <StickerText>FULL-STACK DEVELOPER</StickerText>
           </StickerContainer>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.5 }}
-        >
+        <motion.div {...rise(3)}>
           <Caption>
             Creating digital{" "}
             <RotatingTextWrapper
@@ -244,11 +236,7 @@ export const Hero = ({
           </Caption>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.5 }}
-        >
+        <motion.div {...rise(4)}>
           <CTAContainer>
             <Button
               primary
@@ -279,11 +267,7 @@ export const Hero = ({
           </CTAContainer>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.75, duration: 0.5 }}
-        >
+        <motion.div {...rise(5)}>
           <SocialsContainer>
             <SocialLink
               href={process.env.NEXT_PUBLIC_GITHUB_URL}
@@ -291,7 +275,7 @@ export const Hero = ({
               rel="noopener noreferrer"
               color={theme.github}
             >
-              <GithubIcon width={32} height={32} delay={0.75} duration={1} />
+              <GithubIcon width={32} height={32} delay={0.4} duration={1} />
             </SocialLink>
             <SocialLink
               href={process.env.NEXT_PUBLIC_LINKEDIN_URL}
@@ -299,7 +283,7 @@ export const Hero = ({
               rel="noopener noreferrer"
               color={theme.linkedin}
             >
-              <LinkedinIcon width={32} height={32} delay={0.75} duration={1} />
+              <LinkedinIcon width={32} height={32} delay={0.4} duration={1} />
             </SocialLink>
             <SocialLink
               href={process.env.NEXT_PUBLIC_INSTAGRAM_URL}
@@ -307,16 +291,12 @@ export const Hero = ({
               rel="noopener noreferrer"
               color={theme.instagram}
             >
-              <InstagramIcon width={32} height={32} delay={0.75} duration={1} />
+              <InstagramIcon width={32} height={32} delay={0.4} duration={1} />
             </SocialLink>
           </SocialsContainer>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.35 }}
-        >
+        <motion.div {...rise(6, 10)}>
           <ContinueButton onClick={onContinue}>
             <ChevronDownIcon color={theme.textSubtle} width={32} height={32} />
           </ContinueButton>
