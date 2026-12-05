@@ -5,6 +5,7 @@ import styled from "@emotion/styled"
 import { gsap } from "gsap"
 import { radius, elevation } from "@/styles/theme"
 import { prefersReducedMotion } from "@/util/motion"
+import { FlowIcon } from "./flow-icons"
 
 const CARD_HEIGHT = "460px"
 const THUMB_HEIGHT = "160px"
@@ -290,6 +291,97 @@ const BackSkills = styled(SkillsList)`
   overflow: hidden;
 `
 
+const NODE_SIZE = "2.6rem"
+
+const Flow = styled.ol`
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  list-style: none;
+  padding-top: 0.15rem;
+`
+
+/* Runs between the first and last node centres, which sit at 1/6 and 5/6 of
+   a three-column grid. The nodes are opaque, so the dot ducks behind each
+   one as it passes, like a runner touching a base. */
+const FlowTrack = styled.div`
+  position: absolute;
+  top: calc(0.15rem + ${NODE_SIZE} / 2);
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 0;
+  border-top: 1.5px dashed ${({ theme }) => theme.lineStrong};
+`
+
+const FlowFill = styled.div`
+  position: absolute;
+  inset: -1.5px 0 auto;
+  height: 2px;
+  background-color: ${({ theme }) => theme.bronze};
+  transform-origin: left center;
+`
+
+// Full-width carrier so xPercent 0 → 100 walks the dot from end to end.
+const FlowRunner = styled.div`
+  position: absolute;
+  inset: 0;
+`
+
+const FlowDot = styled.span`
+  position: absolute;
+  top: -4.5px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: ${({ theme }) => theme.bronze};
+  opacity: 0;
+`
+
+const FlowStep = styled.li`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+`
+
+const FlowNode = styled.span`
+  display: grid;
+  place-items: center;
+  width: ${NODE_SIZE};
+  height: ${NODE_SIZE};
+  border-radius: 50%;
+  background-color: ${({ theme }) => theme.surface};
+  border: 1.5px solid
+    ${({ theme, last }) => (last ? theme.bronze : theme.chalk)};
+  color: ${({ theme, last }) => (last ? theme.bronze : theme.chalk)};
+`
+
+const FlowLabel = styled.span`
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: ${({ theme }) => theme.chalk};
+`
+
+const FlowDetail = styled.span`
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: ${({ theme }) => theme.textSubtle};
+`
+
+// "10K+" → 10 counted up with "K+" kept; values with no leading number stay as written
+const parseStat = (value) => {
+  const match = /^(\d+(?:\.\d+)?)(.*)$/.exec(String(value))
+  if (!match) return null
+  const decimals = match[1].split(".")[1]?.length ?? 0
+  return { to: parseFloat(match[1]), decimals, suffix: match[2] }
+}
+
 const StoreBadges = styled.div`
   display: flex;
   flex-direction: row;
@@ -356,12 +448,95 @@ export const ProjectCard = forwardRef(
       thumbInset = 0,
       skills = [],
       stats = [],
+      flow = [],
     },
     ref,
   ) => {
     const innerRef = useRef(null)
+    const backRef = useRef(null)
     const [flipped, setFlipped] = useState(false)
     const backId = useId()
+
+    // Plays once the back has turned to face the viewer; resets while hidden.
+    useEffect(() => {
+      const back = backRef.current
+      if (!back) return
+
+      const q = gsap.utils.selector(back)
+      const numbers = q("[data-count]")
+      const steps = q("[data-flow-step]")
+      const fill = q("[data-flow-fill]")
+      const runner = q("[data-flow-runner]")
+      const dot = q("[data-flow-dot]")
+      const writeNumber = (el, n) => {
+        el.textContent = `${n.toFixed(+el.dataset.decimals)}${el.dataset.suffix}`
+      }
+
+      gsap.killTweensOf([...numbers, ...steps, ...fill, ...runner, ...dot])
+
+      if (prefersReducedMotion()) {
+        numbers.forEach((el) => writeNumber(el, +el.dataset.count))
+        gsap.set(steps, { opacity: 1, y: 0 })
+        gsap.set(fill, { scaleX: 1 })
+        return
+      }
+
+      if (!flipped) {
+        // reset after the card has turned away, so the front never sees it
+        const reset = gsap.delayedCall(0.45, () => {
+          numbers.forEach((el) => writeNumber(el, 0))
+          gsap.set(steps, { opacity: 0, y: 10 })
+          gsap.set(fill, { scaleX: 0 })
+          gsap.set(runner, { xPercent: 0 })
+          gsap.set(dot, { opacity: 0 })
+        })
+        return () => reset.kill()
+      }
+
+      const tl = gsap.timeline({ delay: 0.35 })
+
+      numbers.forEach((el) => {
+        const counter = { n: 0 }
+        tl.to(
+          counter,
+          {
+            n: +el.dataset.count,
+            duration: 0.8,
+            ease: "power3.out",
+            onUpdate: () => writeNumber(el, counter.n),
+          },
+          0,
+        )
+      })
+
+      tl.to(
+        steps,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          ease: "back.out(1.6)",
+          stagger: 0.09,
+        },
+        0.15,
+      )
+        .to(fill, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.35)
+        .to(dot, { opacity: 1, duration: 0.2 }, 0.8)
+        .add(() => {
+          gsap.to(runner, {
+            xPercent: 100,
+            duration: 1.3,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+          })
+        }, 0.8)
+
+      return () => {
+        tl.kill()
+        gsap.killTweensOf(runner)
+      }
+    }, [flipped])
 
     useEffect(() => {
       const el = innerRef.current
@@ -485,6 +660,7 @@ export const ProjectCard = forwardRef(
           </CardFront>
 
           <CardBack
+            ref={backRef}
             data-face
             id={backId}
             inert={flipped ? undefined : true}
@@ -493,12 +669,24 @@ export const ProjectCard = forwardRef(
             <Title>{title}</Title>
             {stats.length > 0 && (
               <StatsContainer>
-                {stats.map((stat) => (
-                  <Stat key={stat.label}>
-                    <StatNumber>{stat.num}</StatNumber>
-                    <StatLabel>{stat.label}</StatLabel>
-                  </Stat>
-                ))}
+                {stats.map((stat) => {
+                  const count = parseStat(stat.num)
+                  return (
+                    <Stat key={stat.label}>
+                      {/* the label carries the real value so screen readers
+                          never hear the number mid-count */}
+                      <StatNumber
+                        aria-label={String(stat.num)}
+                        data-count={count?.to}
+                        data-decimals={count?.decimals}
+                        data-suffix={count?.suffix}
+                      >
+                        {stat.num}
+                      </StatNumber>
+                      <StatLabel>{stat.label}</StatLabel>
+                    </Stat>
+                  )
+                })}
               </StatsContainer>
             )}
             <TechText>Built with</TechText>
@@ -507,6 +695,30 @@ export const ProjectCard = forwardRef(
                 <SkillPill key={skill}>{skill}</SkillPill>
               ))}
             </BackSkills>
+            {flow.length > 0 && (
+              <>
+                <TechText style={{ marginTop: "0.35rem" }}>
+                  How it works
+                </TechText>
+                <Flow>
+                  <FlowTrack aria-hidden="true">
+                    <FlowFill data-flow-fill />
+                    <FlowRunner data-flow-runner>
+                      <FlowDot data-flow-dot />
+                    </FlowRunner>
+                  </FlowTrack>
+                  {flow.map((step, i) => (
+                    <FlowStep key={step.label} data-flow-step>
+                      <FlowNode last={i === flow.length - 1}>
+                        <FlowIcon name={step.icon} />
+                      </FlowNode>
+                      <FlowLabel>{step.label}</FlowLabel>
+                      <FlowDetail>{step.detail}</FlowDetail>
+                    </FlowStep>
+                  ))}
+                </Flow>
+              </>
+            )}
             <Actions style={{ marginTop: "auto" }}>
               {renderLink()}
               {detailsButton(true)}

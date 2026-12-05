@@ -164,6 +164,15 @@ const clientProjects = [
       { num: "10K+", label: "Agents" },
       { num: "AI", label: "Captions" },
     ],
+    flow: [
+      {
+        icon: "instagram",
+        label: "Connect",
+        detail: "Instagram posts and insights",
+      },
+      { icon: "sparkles", label: "Caption", detail: "Claude writes the copy" },
+      { icon: "calendar", label: "Plan", detail: "A month of content" },
+    ],
   },
   {
     title: "CareMobi",
@@ -187,6 +196,15 @@ const clientProjects = [
     stats: [
       { num: "3K+", label: "Users" },
       { num: "4.9", label: "Rating" },
+    ],
+    flow: [
+      { icon: "users", label: "Gather", detail: "Patients and families" },
+      { icon: "message", label: "Coordinate", detail: "With the care team" },
+      {
+        icon: "clipboardCheck",
+        label: "Stay current",
+        detail: "One shared plan",
+      },
     ],
   },
   {
@@ -213,6 +231,11 @@ const clientProjects = [
       { num: "6", label: "Picks Per List" },
       { num: "3", label: "Surfaces Shipped" },
     ],
+    flow: [
+      { icon: "list", label: "Pick six", detail: "Favorites, no more" },
+      { icon: "send", label: "Share", detail: "Privately with friends" },
+      { icon: "mapPin", label: "Discover", detail: "Lists on a map" },
+    ],
   },
 ]
 
@@ -229,6 +252,11 @@ const personalProjects = [
     stats: [
       { num: "1", label: "Verse / Session" },
       { num: "0", label: "Notifications" },
+    ],
+    flow: [
+      { icon: "pen", label: "Pour it out", detail: "Write what you carry" },
+      { icon: "sparkles", label: "Listen", detail: "Claude reads it" },
+      { icon: "book", label: "One verse", detail: "Then it goes quiet" },
     ],
     appStoreUrl: process.env.NEXT_PUBLIC_MANNA_IOS_URL,
     playStoreUrl: process.env.NEXT_PUBLIC_MANNA_ANDROID_URL,
@@ -247,6 +275,11 @@ const personalProjects = [
     stats: [
       { num: "3", label: "Sports Covered" },
       { num: "1", label: "Story Player" },
+    ],
+    flow: [
+      { icon: "camera", label: "Shoot", detail: "Photos and reels" },
+      { icon: "layers", label: "Stack", detail: "One deck per game" },
+      { icon: "play", label: "Tap through", detail: "Story-style player" },
     ],
   },
   {
@@ -270,6 +303,15 @@ const personalProjects = [
     stats: [
       { num: "20", label: "Games Per Report" },
       { num: "4", label: "Skills Scored" },
+    ],
+    flow: [
+      { icon: "pawn", label: "Pull", detail: "Last 20 Chess.com games" },
+      { icon: "cpu", label: "Analyze", detail: "Stockfish scores each move" },
+      {
+        icon: "clipboardList",
+        label: "Study",
+        detail: "Patterns become a plan",
+      },
     ],
   },
 ]
