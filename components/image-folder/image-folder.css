@@ -165,14 +165,15 @@
 
 .gallery__close {
   margin-left: auto;
+  display: grid;
+  place-items: center;
   width: 2.5rem;
   height: 2.5rem;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: rgba(255, 253, 246, 0.14);
   color: #fffdf6;
-  font-size: 1.5rem;
-  line-height: 1;
   cursor: pointer;
   transition: background 0.15s ease;
 }

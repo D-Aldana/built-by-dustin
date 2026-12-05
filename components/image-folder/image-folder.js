@@ -265,7 +265,20 @@ export const ImageFolder = ({
                   onClick={handleClose}
                   aria-label="Close gallery"
                 >
-                  ×
+                  {/* SVG instead of a × glyph, which sits off-center in most fonts */}
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 3l10 10M13 3L3 13"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </button>
               </div>
               <div className="gallery__grid">
