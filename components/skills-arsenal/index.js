@@ -161,7 +161,13 @@ export const SkillsArsenal = forwardRef((props, ref) => {
   }, [baseRef, containerRef])
 
   return (
-    <Container ref={containerRef}>
+    <Container
+      ref={(el) => {
+        containerRef.current = el
+        if (typeof ref === "function") ref(el)
+        else if (ref) ref.current = el
+      }}
+    >
       <WaveBackground />
       <Base title="2ND" ref={baseRef} />
       <Header

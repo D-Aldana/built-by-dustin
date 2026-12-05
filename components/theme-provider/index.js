@@ -6,9 +6,9 @@ import { useServerInsertedHTML } from "next/navigation"
 import { MotionConfig } from "framer-motion"
 import { theme } from "@/styles/theme"
 
-/* The homepage renders client-only, so it never needed Emotion's SSR hook.
-   Blog pages do server-render, so their styles have to ship with the HTML or
-   the first paint is unstyled. */
+/* Every page server-renders, so styles ship with the HTML through this cache.
+   Without it Emotion falls back to inline <style> tags, which it may move into
+   <head> before React hydrates and so break hydration. */
 const useEmotionCache = () => {
   const [{ cache, flush }] = useState(() => {
     const cache = createCache({ key: "btd" })
@@ -50,8 +50,6 @@ const useEmotionCache = () => {
   return cache
 }
 
-/* Pages outside the homepage need the same theme context it sets up, without
-   inheriting its scroll refs and section state. */
 export const AppTheme = ({ children, mode = "light" }) => {
   const cache = useEmotionCache()
 

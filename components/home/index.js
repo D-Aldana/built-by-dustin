@@ -1,9 +1,7 @@
 "use client"
-import { useState, useRef } from "react"
-import { ThemeProvider } from "@emotion/react"
-import { MotionConfig } from "framer-motion"
+import { useState, useRef, useMemo } from "react"
 import styled from "@emotion/styled"
-import { theme } from "@/styles/theme"
+import { AppTheme } from "@/components/theme-provider"
 import { prefersReducedMotion } from "@/util/motion"
 import {
   Hero,
@@ -15,6 +13,7 @@ import {
   BeyondTheKeyboard,
   ContactMe,
 } from "@/components"
+import { BasePath } from "@/components/base-path"
 
 const Main = styled.main`
   display: flex;
@@ -37,7 +36,11 @@ export const Home = ({ posts = [], totalPosts = 0 }) => {
   const timelineRef = useRef(null)
   const contactRef = useRef(null)
   const [isDarkMode, setIsDarkMode] = useState(false)
-  const currentTheme = isDarkMode ? theme.dark : theme.light
+  // 1st, 2nd, 3rd and home, matching the base markers in those sections
+  const basePathRefs = useMemo(
+    () => [aboutRef, skillsRef, timelineRef, contactRef],
+    [],
+  )
 
   const scrollTo = (sectionRef) => () => {
     sectionRef.current?.scrollIntoView({
@@ -46,10 +49,9 @@ export const Home = ({ posts = [], totalPosts = 0 }) => {
   }
 
   return (
-    <ThemeProvider theme={currentTheme}>
-      <MotionConfig reducedMotion="user">
-        <Main id="main-content">
-          {/* <button
+    <AppTheme mode={isDarkMode ? "dark" : "light"}>
+      <Main id="main-content">
+        {/* <button
           style={{
             position: "fixed",
             top: "1rem",
@@ -61,21 +63,21 @@ export const Home = ({ posts = [], totalPosts = 0 }) => {
         >
           Toggle Theme
         </button> */}
-          <Hero
-            onContinue={scrollTo(aboutRef)}
-            onClickProjects={scrollTo(projectsRef)}
-            onClickBlog={posts.length > 0 ? scrollTo(blogRef) : null}
-            onClickContact={scrollTo(contactRef)}
-          />
-          <About ref={aboutRef} />
-          <SkillsArsenal ref={skillsRef} />
-          <Projects ref={projectsRef} />
-          <Blog ref={blogRef} posts={posts} totalPosts={totalPosts} />
-          <Timeline ref={timelineRef} />
-          <BeyondTheKeyboard />
-          <ContactMe ref={contactRef} />
-        </Main>
-      </MotionConfig>
-    </ThemeProvider>
+        <Hero
+          onContinue={scrollTo(aboutRef)}
+          onClickProjects={scrollTo(projectsRef)}
+          onClickBlog={posts.length > 0 ? scrollTo(blogRef) : null}
+          onClickContact={scrollTo(contactRef)}
+        />
+        <About ref={aboutRef} />
+        <SkillsArsenal ref={skillsRef} />
+        <Projects ref={projectsRef} />
+        <Blog ref={blogRef} posts={posts} totalPosts={totalPosts} />
+        <Timeline ref={timelineRef} />
+        <BeyondTheKeyboard />
+        <ContactMe ref={contactRef} />
+        <BasePath sectionRefs={basePathRefs} />
+      </Main>
+    </AppTheme>
   )
 }
