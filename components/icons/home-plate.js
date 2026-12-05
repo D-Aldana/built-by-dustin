@@ -66,10 +66,10 @@ export const HomePlateIcon = forwardRef(
         <defs>
           <linearGradient id="linearGradient16">
             <stop
-              style={{ stopColor: "#f0ddc7", stopOpacity: 1 }}
+              style={{ stopColor: "#E3D7B6", stopOpacity: 1 }}
               offset="0.00165563"
             />
-            <stop style={{ stopColor: "#fefae0", stopOpacity: 1 }} offset="1" />
+            <stop style={{ stopColor: "#FFFDF6", stopOpacity: 1 }} offset="1" />
           </linearGradient>
 
           <linearGradient id="swatch15">
@@ -101,6 +101,16 @@ export const HomePlateIcon = forwardRef(
         </defs>
 
         <g transform="translate(-54.55,-114.55001)">
+          {/* A polygon, not a path, so the chalk-line animation skips it and
+              the plate keeps an edge against the cream page. */}
+          <polygon
+            points="55,115 155,115 155,165 105,203.95271 55,165"
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity={0.3}
+            strokeWidth={3}
+            strokeLinejoin="bevel"
+          />
           <path
             className="home-plate-path"
             style={{
