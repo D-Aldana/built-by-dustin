@@ -98,16 +98,17 @@ const personJsonLd = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head lang="en">
+      <head>
         <link rel="icon" href="/images/icon.png" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
       </head>
       <body
         className={`${fraunces.variable} ${montserrat.variable} ${bebas.variable}`}
       >
+        {/* In body, not head: browser extensions inject scripts into head and break hydration */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
