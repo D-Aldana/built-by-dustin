@@ -60,47 +60,35 @@ const Header = styled(SectionHeading)`
   margin-bottom: 1rem;
 `
 
+const smallPhone = "@media (max-width: 640px)"
+
 const ContentGrid = styled.div`
   display: grid;
   width: 100%;
-  height: 100%;
-  column-gap: 3rem;
-  row-gap: 1.5rem;
-  grid-template-columns: 1fr 1fr;
-  padding: 2rem;
-
-  grid-template-rows: repeat(7, 1fr);
-
-  color: ${({ theme }) => theme.primaryText};
-
+  grid-template-columns: 5fr 7fr;
   grid-template-areas:
     "photo myStory"
-    "photo myStory"
-    "photo myStory"
-    "photo myStory"
-    "photo myStory"
-    "photo myStory"
-    "photo funFacts"
-    "stats funFacts"
-    "stats funFacts";
+    "stats stats"
+    "funFacts funFacts";
+  gap: 1.5rem 2rem;
+  padding: 2rem 0;
+  color: ${({ theme }) => theme.primaryText};
 
   ${breakpoints.mobile} {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
     grid-template-areas:
       "photo"
       "myStory"
       "stats"
       "funFacts";
-    height: auto;
-    padding: 0.25rem;
+    padding: 0.25rem 0;
   }
 `
 
 const ImageContainer = styled.div`
   grid-area: photo;
   width: 100%;
-  height: 650px;
+  min-height: 520px;
   position: relative;
   border-radius: ${radius.lg};
   padding: 5px;
@@ -108,6 +96,10 @@ const ImageContainer = styled.div`
   border: 1px solid ${({ theme }) => theme.lineStrong};
   box-shadow: ${elevation.mid};
   z-index: 1;
+
+  ${breakpoints.mobile} {
+    min-height: 440px;
+  }
 `
 
 const AccentRule = styled.div`
@@ -149,17 +141,21 @@ const StatsContainer = styled(SpotlightCard)`
   background-color: ${({ theme }) => theme.surface};
   border: 1px solid ${({ theme }) => theme.line};
   border-radius: ${radius.lg};
-  padding: 2rem;
+  padding: 1.5rem 2rem 2rem;
+
+  ${smallPhone} {
+    padding: 1.25rem;
+  }
   color: ${({ theme }) => theme.chalk};
 `
 
 const StatsGrid = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
 
   ${breakpoints.mobile} {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 `
 
@@ -169,7 +165,7 @@ const Stat = styled.div`
   align-items: center;
   justify-content: center;
   background-color: ${({ theme }) => theme.surfaceRaised};
-  padding: 0.75rem 0.5rem;
+  padding: 1rem 0.75rem;
   border-radius: ${radius.md};
   border: 1px solid ${({ theme }) => theme.line};
 `
@@ -194,35 +190,45 @@ const FunFacts = styled(SpotlightCard)`
   border-radius: ${radius.lg};
   border: 1px solid ${({ theme }) => theme.line};
   background-color: ${({ theme }) => theme.surface};
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
+  padding: 1.5rem 2rem 2rem;
+
+  ${smallPhone} {
+    padding: 1.25rem;
+  }
 `
 
 const FactsGrid = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
 
   ${breakpoints.mobile} {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  ${smallPhone} {
     grid-template-columns: 1fr;
   }
-  grid-template-rows: 1fr 1fr 1fr;
-  gap: 0.75rem;
-  flex: 1;
 `
 
 const FactItem = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  border-radius: ${radius.sm};
+  gap: 0.75rem;
+  border-radius: ${radius.md};
+  border: 1px solid ${({ theme }) => theme.line};
   background-color: ${({ theme }) => theme.surfaceRaised};
-  height: 100%;
-  padding: 0.75rem;
+  padding: 0.875rem 1rem;
+`
+
+const FactIcon = styled.span`
+  flex-shrink: 0;
+  font-size: 1.375rem;
+  line-height: 1;
 `
 
 const FactText = styled.p`
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: ${({ theme }) => theme.textMuted};
 `
@@ -237,6 +243,21 @@ const FolderContainer = styled(ImageFolder)`
     right: 1.5rem;
   }
 `
+
+const funFacts = [
+  { icon: "⚾", text: "Have 7 career home runs" },
+  { icon: "✈️", text: "Visited 10 countries" },
+  { icon: "🎥", text: "Have a YouTube video with over 1.8 million views" },
+  {
+    icon: "🌎",
+    text: "Know every country, its flag, and where it is on the map",
+  },
+  { icon: "🪂", text: "Skydived at 13,000 feet in Bologna, Italy" },
+  {
+    icon: "🎷",
+    text: "Played saxophone at a famous jazz club in Havana, Cuba",
+  },
+]
 
 export const About = forwardRef((props, ref) => {
   const theme = useTheme()
@@ -319,35 +340,33 @@ export const About = forwardRef((props, ref) => {
           })
         }
 
-        if (statsRef.current) {
-          gsap.from(statsRef.current, {
-            y: isDesktop ? 0 : 20,
-            x: isDesktop ? -100 : 0,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
+        // Full-width cards rise in, then their tiles cascade
+        ;[statsRef.current, factsRef.current].forEach((card) => {
+          if (!card) return
+          const tl = gsap.timeline({
             scrollTrigger: {
-              trigger: statsRef.current,
-              start: "top 80%",
+              trigger: card,
+              start: "top 85%",
               toggleActions: "play none none none",
             },
           })
-        }
-
-        if (factsRef.current) {
-          gsap.from(factsRef.current, {
-            y: isDesktop ? 0 : 20,
-            x: isDesktop ? 100 : 0,
+          tl.from(card, {
+            y: 30,
             opacity: 0,
-            duration: 0.8,
+            duration: 0.6,
             ease: "power3.out",
-            scrollTrigger: {
-              trigger: factsRef.current,
-              start: "top 80%",
-              toggleActions: "play none none none",
+          }).from(
+            card.querySelectorAll("[data-stagger]"),
+            {
+              y: 12,
+              opacity: 0,
+              duration: 0.4,
+              ease: "power2.out",
+              stagger: 0.05,
             },
-          })
-        }
+            "-=0.35",
+          )
+        })
       },
     )
 
@@ -423,19 +442,19 @@ export const About = forwardRef((props, ref) => {
             <CardTitle>Quick Stats</CardTitle>
           </CardHeader>
           <StatsGrid>
-            <Stat>
+            <Stat data-stagger>
               <StatNumber>6+</StatNumber>
               <StatDesc>Clients shipped for 🤝</StatDesc>
             </Stat>
-            <Stat>
+            <Stat data-stagger>
               <StatNumber>1</StatNumber>
               <StatDesc>Product shipped solo 📱</StatDesc>
             </Stat>
-            <Stat>
+            <Stat data-stagger>
               <StatNumber>1</StatNumber>
               <StatDesc>Research paper published 📄</StatDesc>
             </Stat>
-            <Stat>
+            <Stat data-stagger>
               <StatNumber>32</StatNumber>
               <StatDesc>Estimated open tabs 🧠</StatDesc>
             </Stat>
@@ -447,34 +466,12 @@ export const About = forwardRef((props, ref) => {
             <CardTitle small>Fun Facts</CardTitle>
           </CardHeader>
           <FactsGrid>
-            <FactItem>
-              ⚾<FactText>Have 7 career home runs</FactText>
-            </FactItem>
-            <FactItem>
-              ✈️<FactText>Visited 10 countries</FactText>
-            </FactItem>
-            <FactItem>
-              🎥
-              <FactText>
-                Have a YouTube video with over 1.8 million views
-              </FactText>
-            </FactItem>
-            <FactItem>
-              🌎
-              <FactText>
-                Know every country, its flag, and where it is on the map
-              </FactText>
-            </FactItem>
-            <FactItem>
-              🪂
-              <FactText>Skydived at 13,000 feet in Bologna, Italy</FactText>
-            </FactItem>
-            <FactItem>
-              🎷
-              <FactText>
-                Played saxophone at a famous jazz club in Havana, Cuba
-              </FactText>
-            </FactItem>
+            {funFacts.map(({ icon, text }) => (
+              <FactItem key={text} data-stagger>
+                <FactIcon aria-hidden="true">{icon}</FactIcon>
+                <FactText>{text}</FactText>
+              </FactItem>
+            ))}
           </FactsGrid>
         </FunFacts>
       </ContentGrid>
