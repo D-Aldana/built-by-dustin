@@ -195,7 +195,7 @@ const TimelineDate = styled.span`
   padding: 0.35rem 0.85rem;
   background-color: ${({ theme }) => theme.bronze};
   border-radius: ${radius.pill};
-  color: ${({ theme }) => theme.forest};
+  color: ${({ theme }) => theme.onAccent};
   font-family: var(--font-montserrat), sans-serif;
   font-size: 0.875rem;
   font-weight: 600;

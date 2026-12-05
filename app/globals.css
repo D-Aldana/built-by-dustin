@@ -10,13 +10,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* the page ground, so there is no white flash before the app paints */
-  background-color: #283618;
-  color: #efead2;
+  background-color: #faf4e2;
+  color: #1e2b42;
 }
 
 /* Brand focus ring. */
 :focus-visible {
-  outline: 2px solid #dda15e;
+  outline: 2px solid #c8443b;
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -29,8 +29,8 @@ body {
   left: 1rem;
   z-index: 100;
   padding: 0.6rem 1.25rem;
-  background-color: #dda15e;
-  color: #283618;
+  background-color: #c8443b;
+  color: #fffdf6;
   font-weight: 600;
   border-radius: 8px;
   transition: top 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -67,7 +67,7 @@ a {
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* SOFT rounds the terminals and WONK swaps in the friendlier alternates —

@@ -128,7 +128,7 @@ const Button = styled.button`
   padding: 0.55rem 1.75rem;
   background-color: ${({ theme, primary }) =>
     primary ? theme.bronze : "transparent"};
-  color: ${({ theme, primary }) => (primary ? theme.forest : theme.chalk)};
+  color: ${({ theme, primary }) => (primary ? theme.onAccent : theme.chalk)};
   font-weight: 600;
   cursor: pointer;
   box-shadow: ${({ primary }) => (primary ? elevation.low : "none")};

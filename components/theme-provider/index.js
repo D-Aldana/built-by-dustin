@@ -52,7 +52,7 @@ const useEmotionCache = () => {
 
 /* Pages outside the homepage need the same theme context it sets up, without
    inheriting its scroll refs and section state. */
-export const AppTheme = ({ children, mode = "dark" }) => {
+export const AppTheme = ({ children, mode = "light" }) => {
   const cache = useEmotionCache()
 
   return (

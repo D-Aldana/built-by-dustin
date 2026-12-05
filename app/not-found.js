@@ -62,7 +62,7 @@ const HomeLink = styled(Link)`
   border: 1px solid ${({ theme }) => theme.bronze};
   padding: 0.55rem 1.75rem;
   background-color: ${({ theme }) => theme.bronze};
-  color: ${({ theme }) => theme.forest};
+  color: ${({ theme }) => theme.onAccent};
   font-size: 0.875rem;
   font-weight: 600;
   box-shadow: ${elevation.low};

@@ -147,7 +147,7 @@ export const SubmitButton = styled.button`
   margin-top: 0.5rem;
 
   background-color: ${({ theme }) => theme.bronze};
-  color: ${({ theme }) => theme.forest};
+  color: ${({ theme }) => theme.onAccent};
   box-shadow: ${elevation.low};
 
   &:hover {

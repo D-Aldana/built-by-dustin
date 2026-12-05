@@ -53,8 +53,8 @@ export const duskWash = `
     ),
     radial-gradient(
       95% 60% at 86% 2%,
-      rgba(154, 173, 106, 0.1) 0%,
-      rgba(154, 173, 106, 0) 62%
+      rgba(52, 80, 126, 0.07) 0%,
+      rgba(52, 80, 126, 0) 62%
     )
 `
 
@@ -62,59 +62,61 @@ export const theme = {
   light: {
     fontSize: "16px",
 
-    // Surface ladder: page, card, nested card.
-    background: "#FEFAE0",
-    surface: "#F6F1D2",
-    surfaceRaised: "#EFE8C2",
+    /* Home whites: cream wool, navy lettering, red stitching. Navy is the
+       cream's true complement, so text reads crisp without going black. */
+    background: "#FAF4E2",
+    surface: "#F3EBD4",
+    surfaceRaised: "#EBE1C6",
 
-    // Text ladder, warm rather than pure black.
-    foreground: "#2C3A1C",
-    primaryText: "#3B4A26",
-    textMuted: "#5A6840",
-    textSubtle: "#6E7C52",
+    foreground: "#1E2B42",
+    primaryText: "#24334C",
+    textMuted: "#4A566B",
+    textSubtle: "#57627A",
 
     // Hairlines. `line` divides, `lineStrong` bounds a card.
-    line: "rgba(44, 58, 28, 0.12)",
-    lineStrong: "rgba(44, 58, 28, 0.2)",
+    line: "rgba(30, 43, 66, 0.12)",
+    lineStrong: "rgba(30, 43, 66, 0.2)",
 
-    secondaryText: "#FEFAE0",
-    card: "#F6F1D2",
-    cardForeground: "#2C3A1C",
-    popover: "#FEFAE0",
-    popoverForeground: "#283618",
-    primary: "#606C38",
-    primaryForeground: "#FEFAE0",
-    secondary: "#DDA15E",
-    secondaryForeground: "#283618",
-    muted: "#EFE8C2",
-    mutedForeground: "#5A6840",
-    accent: "#BC6C25",
-    accentForeground: "#FEFAE0",
+    secondaryText: "#FAF4E2",
+    card: "#F3EBD4",
+    cardForeground: "#1E2B42",
+    popover: "#FAF4E2",
+    popoverForeground: "#1E2B42",
+    primary: "#24395C",
+    primaryForeground: "#FAF4E2",
+    secondary: "#C8443B",
+    secondaryForeground: "#FFFDF6",
+    muted: "#EBE1C6",
+    mutedForeground: "#4A566B",
+    accent: "#C8443B",
+    accentForeground: "#FFFDF6",
     destructive: "#B03049",
     destructiveForeground: "#ffffff",
-    border: "rgba(44, 58, 28, 0.2)",
+    border: "rgba(30, 43, 66, 0.2)",
     input: "transparent",
-    inputBackground: "#F6F1D2",
+    inputBackground: "#F3EBD4",
     switchBackground: "#cbced4",
     fontWeightMedium: 500,
     fontWeightNormal: 400,
-    ring: "#BC6C25",
+    ring: "#C8443B",
 
     radius: radius.md,
 
-    // Field colours
-    olive: "#606C38",
-    oliveText: "#5A6840",
-    oliveSurface: "#606C38",
-    forest: "#283618",
-    cream: "#FEFAE0",
-    chalk: "#2C3A1C",
-    bronze: "#B47635",
-    bronzeLight: "#C98A46",
-    rust: "#A85A1E",
+    /* Keys keep their field names so components don't change: `bronze` is
+       now the stitch red, `olive` the jersey navy. */
+    olive: "#34507E",
+    oliveText: "#4A566B",
+    oliveSurface: "#34507E",
+    forest: "#1B2740",
+    cream: "#FFFDF6",
+    chalk: "#1E2B42",
+    bronze: "#C8443B",
+    bronzeLight: "#D85A4F",
+    rust: "#C8443B",
+    onAccent: "#FFFDF6",
 
     // Icon colours
-    github: "#7A5C3E",
+    github: "#1E2B42",
     linkedin: "#0A66C2",
     instagram: "#C13584",
   },
@@ -122,15 +124,15 @@ export const theme = {
   dark: {
     fontSize: "16px",
 
-    /* Surface ladder. Each step is roughly 1.2:1 above the last — enough to
-       read as a lift under flat light, quiet enough that no shadow is needed
-       to sell it. */
-    background: "#283618",
-    surface: "#334420",
-    surfaceRaised: "#3A4D26",
+    /* Surface ladder. Moss rather than forest: the old #283618 carried too
+       much chroma for how dark it was and read as harsh over a whole page.
+       Each step is roughly 1.2:1 above the last. */
+    background: "#2F3629",
+    surface: "#384031",
+    surfaceRaised: "#414A39",
 
-    /* Cream at #FEFAE0 hits ~15:1 on this ground, which reads as glare over a
-       whole page. #EFEAD2 still clears AAA at 10.6:1 and stops shimmering. */
+    /* Cream at #FEFAE0 hits ~12:1 on this ground, which reads as glare over a
+       whole page. #EFEAD2 still clears AAA at ~10:1 and stops shimmering. */
     foreground: "#EFEAD2",
     primaryText: "#EFEAD2",
     textMuted: "#B9BE9E",
@@ -140,18 +142,18 @@ export const theme = {
     lineStrong: "rgba(239, 234, 210, 0.2)",
 
     secondaryText: "#606C38",
-    card: "#334420",
+    card: "#384031",
     cardForeground: "#EFEAD2",
-    popover: "#334420",
+    popover: "#384031",
     popoverForeground: "#EFEAD2",
     primary: "#606C38",
     primaryForeground: "#EFEAD2",
     secondary: "#DDA15E",
-    secondaryForeground: "#283618",
-    muted: "#3A4D26",
+    secondaryForeground: "#252B20",
+    muted: "#414A39",
     mutedForeground: "#B9BE9E",
     accent: "#DDA15E",
-    accentForeground: "#283618",
+    accentForeground: "#252B20",
     destructive: "#8C4A2F",
     destructiveForeground: "#F2C4A8",
     border: "rgba(239, 234, 210, 0.2)",
@@ -165,8 +167,8 @@ export const theme = {
     // Field colours
     olive: "#7A8A4F",
     oliveText: "#99A578",
-    oliveSurface: "#3A4D26",
-    forest: "#283618",
+    oliveSurface: "#414A39",
+    forest: "#252B20",
     cream: "#FEFAE0",
     chalk: "#EFEAD2",
     bronze: "#DDA15E",
@@ -174,6 +176,7 @@ export const theme = {
     /* softened from #d4823e: two warm tones this close were reading as one
        muddy accent, so bronze owns the UI and clay-rust stays illustration */
     rust: "#C4763F",
+    onAccent: "#283618",
 
     // Icon colours
     github: "#E8CDB4",

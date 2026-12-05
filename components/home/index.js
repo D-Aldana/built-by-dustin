@@ -36,7 +36,7 @@ export const Home = ({ posts = [], totalPosts = 0 }) => {
   const blogRef = useRef(null)
   const timelineRef = useRef(null)
   const contactRef = useRef(null)
-  const [isDarkMode, setIsDarkMode] = useState(true)
+  const [isDarkMode, setIsDarkMode] = useState(false)
   const currentTheme = isDarkMode ? theme.dark : theme.light
 
   const scrollTo = (sectionRef) => () => {
