@@ -170,7 +170,7 @@ const clientProjects = [
         label: "Connect",
         detail: "Instagram posts and insights",
       },
-      { icon: "sparkles", label: "Caption", detail: "Claude writes the copy" },
+      { icon: "pen", label: "Caption", detail: "Posts written for you" },
       { icon: "calendar", label: "Plan", detail: "A month of content" },
     ],
   },
@@ -255,7 +255,7 @@ const personalProjects = [
     ],
     flow: [
       { icon: "pen", label: "Pour it out", detail: "Write what you carry" },
-      { icon: "sparkles", label: "Listen", detail: "Claude reads it" },
+      { icon: "heart", label: "Be heard", detail: "Matched to Scripture" },
       { icon: "book", label: "One verse", detail: "Then it goes quiet" },
     ],
     appStoreUrl: process.env.NEXT_PUBLIC_MANNA_IOS_URL,
