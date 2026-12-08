@@ -60,19 +60,19 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.builtbydustin.dev/images/headshot.jpg",
-        width: 1200,
-        height: 900,
+        url: "https://www.builtbydustin.dev/images/headshot.png",
+        width: 600,
+        height: 600,
         alt: "Dustin Aldana",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Dustin Aldana | Full-Stack Development",
     description:
       "Dustin Aldana — Full-stack developer crafting thoughtful apps with personality. Explore my projects, skills, and story behind the code.",
-    images: ["https://www.builtbydustin.dev/images/headshot.jpg"],
+    images: ["https://www.builtbydustin.dev/images/headshot.png"],
   },
 }
 
