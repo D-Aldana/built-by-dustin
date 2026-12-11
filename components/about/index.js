@@ -448,7 +448,7 @@ export const About = forwardRef((props, ref) => {
             </Stat>
             <Stat data-stagger>
               <StatNumber>13K+</StatNumber>
-              <StatDesc>Users on apps I've built 📱</StatDesc>
+              <StatDesc>Users on apps I&apos;ve built 📱</StatDesc>
             </Stat>
             <Stat data-stagger>
               <StatNumber>1</StatNumber>

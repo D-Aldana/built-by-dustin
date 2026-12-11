@@ -1,10 +1,13 @@
-import { DM_Sans, DM_Serif_Display } from "next/font/google"
+import localFont from "next/font/local"
+import { DM_Serif_Display } from "next/font/google"
 import UnsaidMark from "./UnsaidMark"
 import styles from "./unsaid-legal.module.css"
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+// Self-hosted: Google intermittently serves DM Sans from extension-less
+// /l/font?kit= URLs, which crash next/font/google at build time.
+const dmSans = localFont({
+  src: "./fonts/DMSans-latin.woff2",
+  weight: "400 700",
   variable: "--font-dm-sans",
 })
 
